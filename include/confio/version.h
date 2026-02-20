@@ -1,0 +1,8 @@
+#ifndef CONFIO_VERSION_H
+#define CONFIO_VERSION_H
+
+#define CONFIO_VER_MAJOR 1
+#define CONFIO_VER_MINOR 0
+#define CONFIO_VER_PATCH 0
+
+#endif

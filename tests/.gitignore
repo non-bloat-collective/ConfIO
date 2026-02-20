@@ -1,0 +1,10 @@
+*
+!/*/
+!/*/*.c
+!/*/*.h
+!/*.h
+!/common.mk
+!/Makefile
+!/README.md
+.**
+!/.gitignore
