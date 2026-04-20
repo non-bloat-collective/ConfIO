@@ -117,8 +117,8 @@ $(TARGET_STATIC): $(OBJECTS_STATIC) | $(OUTDIR)
 $(TARGET_DYNAMIC): $(OBJECTS_DYNAMIC) | $(OUTDIR)
 	@echo Linking $@...
 	@$(_LD) $(_LDFLAGS) -shared $^ $(_LDLIBS) -o $@
-	-@cd $(OUTDIR) && ln -s $(BIN_DYNAMIC).$(VER) $(BIN_DYNAMIC).$(VER_MAJOR)
-	-@cd $(OUTDIR) && ln -s $(BIN_DYNAMIC).$(VER_MAJOR) $(BIN_DYNAMIC)
+	-@cd -- $(OUTDIR) && [ -e $(BIN_DYNAMIC).$(VER_MAJOR) ] || ln -s -- $(BIN_DYNAMIC).$(VER) $(BIN_DYNAMIC).$(VER_MAJOR)
+	-@cd -- $(OUTDIR) && [ -e $(BIN_DYNAMIC) ] || ln -s -- $(BIN_DYNAMIC).$(VER_MAJOR) $(BIN_DYNAMIC)
 	@echo Linked $@
 
 clean:
